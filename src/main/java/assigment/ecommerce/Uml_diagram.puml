@@ -1,0 +1,83 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class User {
+  - id: int
+  - name: String
+  - email: String
+  - password: String
+  # role: String
+  + getName(): String
+  + getRole(): String
+}
+
+class Customer {
+  + placeOrder(): Order
+}
+
+class Employee {
+  + addProduct(p: Product): void
+}
+
+User <|-- Customer
+User <|-- Employee
+
+abstract class Product {
+  - id: int
+  - name: String
+  - price: double
+  - stockQuantity: int
+  + getPrice(): double
+  + setStockQuantity(int)
+  + {abstract} displayInfo()
+}
+
+class Book {
+  - author: String
+  - isbn: String
+  + displayInfo()
+}
+
+class Electronics {
+  - brand: String
+  - warrantyMonths: int
+  + displayInfo()
+}
+
+class Clothing {
+  - size: String
+  - color: String
+  + displayInfo()
+}
+
+Product <|-- Book
+Product <|-- Electronics
+Product <|-- Clothing
+
+class Order {
+  - orderId: int
+  - customer: Customer
+  - products: List<Product>
+  - totalAmount: double
+  + calculateTotal()
+  + printReceipt()
+}
+class ECommerceSystem {
+  - users: List<User>
+  - products: List<Product>
+  - orders: List<Order>
+  + addUser(u: User): void
+  + addProduct(p: Product): void
+  + placeOrder(c: Customer): Order
+  + listProducts(): void
+  + viewAllOrders(): void
+  + startConsole(): void
+}
+ECommerceSystem "1" *-- "*" User : manages
+ECommerceSystem "1" *-- "*" Product : manages
+ECommerceSystem "1" *-- "*" Order : manages
+
+Customer "1" -- "0..*" Order : places
+Order "1" *-- "*" Product : contains
+
+@enduml
